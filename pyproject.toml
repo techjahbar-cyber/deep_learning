@@ -1,0 +1,23 @@
+[project]
+name = "catvsdogcnn"
+version = "0.1.0"
+description = "Example of CNN of Cat and Dog"
+authors = [
+    {name = "techjahbar-cyber",email = "tech.jahbar@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "ipykernel (>=7.1.0,<8.0.0)",
+    "flask (>=3.1.2,<4.0.0)",
+    "numpy (>=2.3.4,<3.0.0)",
+    "pandas (>=2.3.3,<3.0.0)",
+    "scikit-learn (>=1.7.2,<2.0.0)",
+    "tensorflow (>=2.20.0,<3.0.0)",
+    "matplotlib (>=3.10.7,<4.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

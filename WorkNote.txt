@@ -1,0 +1,24 @@
+PS C:\Projects\ai\CatVsDogCNN> python3 -m venv venv
+Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.
+PS C:\Projects\ai\CatVsDogCNN> python -m venv venv 
+PS C:\Projects\ai\CatVsDogCNN>     Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+PS C:\Projects\ai\CatVsDogCNN> .\venv\Scripts\Activate.ps1                                       
+(venv) PS C:\Projects\ai\CatVsDogCNN> pip install poetry
+(venv) PS C:\Projects\ai\CatVsDogCNN> Get-Command python
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Application     python.exe                                         3.13.71... C:\Projects\ai\... 
+
+
+(venv) PS C:\Projects\ai\CatVsDogCNN> Get-Command poetry
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Application     poetry.exe                                         0.0.0.0    C:\Projects\ai\... 
+
+
+(venv) PS C:\Projects\ai\CatVsDogCNN>
+(venv) PS C:\Projects\ai\CatVsDogCNN> poetry config virtualenvs.create false
+(venv) PS C:\Projects\ai\CatVsDogCNN> poetry init
+Eneter project Name

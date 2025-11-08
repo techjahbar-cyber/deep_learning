@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Cat vs Dog Classifier</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { padding-top: 70px; }
+    .imageupload { margin: 20px 0; }
+    #result { display:none; margin-top:20px; }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-inverse navbar-fixed-top">
+    <div class="container">
+      <div class="navbar-header">
+        <a class="navbar-brand" href="#">Cat vs Dog Demo For Deep learning class By Jahbar</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container text-center">
+    <h3>Upload an Image</h3>
+    <form id="upload-form" enctype="multipart/form-data">
+      <input type="file" name="image-file" id="image-file" class="form-control" accept="image/*" required>
+      <button type="submit" class="btn btn-primary" style="margin-top:10px;">Predict</button>
+    </form>
+
+    <div id="result" class="alert alert-info"></div>
+
+    <div id="preview" style="margin-top:20px;">
+      <img id="img-preview" src="" alt="" style="max-width:300px; display:none; border-radius:8px;"/>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    // Show image preview
+    $("#image-file").on("change", function(){
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          $("#img-preview").attr("src", e.target.result).show();
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Handle form submit
+    $("#upload-form").on("submit", function(e){
+      e.preventDefault();
+      const formData = new FormData(this);
+
+      $("#result").removeClass("alert-success alert-danger").addClass("alert-info")
+                  .text("⏳ Predicting... please wait...").show();
+
+      $.ajax({
+        url: "/predict",
+        method: "POST",
+        data: formData,
+        contentType: false,
+        processData: false,
+        success: function(res){
+          if(res.ok){
+            $("#result").removeClass("alert-info").addClass("alert-success")
+                        .html(`<b>Prediction:</b> ${res.label}<br>
+                               <b>Confidence:</b> ${res.confidence}%`);
+          } else {
+            $("#result").removeClass("alert-info").addClass("alert-danger")
+                        .text("Error: " + res.error);
+          }
+        },
+        error: function(xhr){
+          $("#result").removeClass("alert-info").addClass("alert-danger")
+                      .text("Error: " + (xhr.responseJSON?.error || xhr.statusText));
+        }
+      });
+    });
+  </script>
+</body>
+</html>

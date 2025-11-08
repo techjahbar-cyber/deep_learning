@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# Envs
+.env
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Model artifacts (optional; keep if the file is >100MB or you don’t want it in Git)
+models/*.pkl
+models/*.h5
+models/*.keras
+*.pkl
+*.h5
+*.keras
+
+# Worknotes
+WorkNotes.txt
+
+# Ignore Dataset
+dateset/*.*
