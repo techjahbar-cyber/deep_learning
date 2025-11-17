@@ -1,5 +1,5 @@
 Captain’s Log, Stardate 2025.10.31  
-Copyright (c) 2025 Commander Mohamed Jahbar
+Copyright (c) 2025 Commander Jahbar
 
 By order of the Galactic Code Federation, permission is hereby granted — free of charge —  
 to all sentient beings in this quadrant and beyond to use, copy, modify, merge, publish,  
